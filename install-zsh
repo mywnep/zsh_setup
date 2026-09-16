@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+set -eu
+
+repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+
+install -m 0644 "$repo_dir/zshrc" "$HOME/.zshrc"
+install -m 0644 "$repo_dir/zprofile" "$HOME/.zprofile"
+"$repo_dir/bootstrap-zsh-plugins"
+
+printf 'Zsh configuration installed in %s\n' "$HOME"
