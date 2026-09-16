@@ -1,5 +1,6 @@
 # Distrobox reads this file as INI; install-distrobox expands @HOME@.
 container_image_default="docker.io/library/archlinux:latest"
+container_additional_packages="git"
 container_home_prefix="@HOME@/.local/share/distrobox"
 container_pre_init_hook="@HOME@/.config/distrobox/pre-init.sh"
 container_init_hook="@HOME@/.config/distrobox/init.sh"
