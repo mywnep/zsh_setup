@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+set -eu
+
+repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+config_dir="$HOME/.config/distrobox"
+
+install -d -m 0755 "$config_dir"
+sed "s|@HOME@|$HOME|g" \
+  "$repo_dir/distrobox/distrobox.conf.in" > "$config_dir/distrobox.conf"
+chmod 0644 "$config_dir/distrobox.conf"
+install -m 0755 "$repo_dir/distrobox/pre-init.sh" "$config_dir/pre-init.sh"
+install -m 0755 "$repo_dir/distrobox/init.sh" "$config_dir/init.sh"
+
+printf 'Distrobox configuration installed in %s\n' "$config_dir"
