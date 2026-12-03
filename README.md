@@ -9,8 +9,10 @@ sessions.
 ./install-zsh
 ```
 
-This installs `zshrc` and `zprofile` into the current home directory, then
-installs the plugins under `${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins`.
+This installs `~/.zshrc` and the plugins under
+`${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins`.
+Run `./install-zsh --with-zprofile` to also install the macOS login configuration
+as `~/.zprofile`.
 
 Run `./bootstrap-zsh-plugins` from the repository to update plugins.
 

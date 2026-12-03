@@ -4,8 +4,15 @@ set -eu
 
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 
+if (( $# > 0 )) && [[ $# != 1 || $1 != --with-zprofile ]]; then
+  printf 'Usage: %s [--with-zprofile]\n' "$0" >&2
+  exit 2
+fi
+
 install -m 0644 "$repo_dir/zshrc" "$HOME/.zshrc"
-install -m 0644 "$repo_dir/zprofile" "$HOME/.zprofile"
+if (( $# == 1 )); then
+  install -m 0644 "$repo_dir/zprofile" "$HOME/.zprofile"
+fi
 
 "$repo_dir/bootstrap-zsh-plugins"
 
