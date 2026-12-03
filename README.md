@@ -11,6 +11,8 @@ sessions.
 
 This installs `~/.zshrc` and the plugins under
 `${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins`.
+Setup runs Powerlevel10k’s gitstatusd installer with its GitHub download routed
+through `v6.gh-proxy.com`.
 Run `./install-zsh --with-zprofile` to also install the macOS login configuration
 as `~/.zprofile`.
 

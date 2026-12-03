@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 
-set -eu
+set -euo pipefail
 
 ZSH_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/zsh"
 PLUGIN_DIR="$ZSH_DATA_DIR/plugins"
-github_proxy_rule='url.https://v6.gh-proxy.com/https://github.com/.insteadOf=https://github.com/'
+github_proxy=https://v6.gh-proxy.com/https://github.com
+github_proxy_rule="url.$github_proxy/.insteadOf=https://github.com/"
 
 mkdir -p "$PLUGIN_DIR"
 
@@ -24,5 +25,9 @@ install_plugin fzf-tab https://github.com/Aloxaf/fzf-tab.git
 install_plugin zsh-autosuggestions https://github.com/zsh-users/zsh-autosuggestions.git
 install_plugin zsh-completions https://github.com/zsh-users/zsh-completions.git
 install_plugin F-Sy-H https://github.com/z-shell/F-Sy-H.git
+# Use p10k's installer with its GitHub release URL routed through the proxy.
+gitstatus_dir="$PLUGIN_DIR/powerlevel10k/gitstatus"
+sed "s|https://github.com/romkatv/gitstatus/releases/|$github_proxy/romkatv/gitstatus/releases/|g" \
+  "$gitstatus_dir/install" | sh -s -- -d "$gitstatus_dir"
 
 printf 'Zsh plugins are ready in %s\n' "$PLUGIN_DIR"
