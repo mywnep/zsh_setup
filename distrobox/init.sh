@@ -26,12 +26,12 @@ for file in .zprofile .zshrc .p10k.zsh; do
     fi
 done
 
-bootstrap=$host_home/.local/bin/bootstrap-zsh-plugins
+bootstrap=$host_home/.config/distrobox/bootstrap-zsh-plugins
 zsh_data=$HOME/.local/share/zsh
 
 if [ -x "$bootstrap" ] &&
     { [ ! -d "$zsh_data/plugins/powerlevel10k/.git" ] ||
-      [ ! -d "$zsh_data/completions" ]; }
+      [ ! -d "$zsh_data/plugins/F-Sy-H/.git" ]; }
 then
     container_user=$(stat -c %U "$HOME")
     if ! su -s /bin/sh -c "$bootstrap" "$container_user"; then

@@ -11,5 +11,6 @@ sed "s|@HOME@|$HOME|g" \
 chmod 0644 "$config_dir/distrobox.conf"
 install -m 0755 "$repo_dir/distrobox/pre-init.sh" "$config_dir/pre-init.sh"
 install -m 0755 "$repo_dir/distrobox/init.sh" "$config_dir/init.sh"
+install -m 0755 "$repo_dir/bootstrap-zsh-plugins" "$config_dir/bootstrap-zsh-plugins"
 
 printf 'Distrobox configuration installed in %s\n' "$config_dir"

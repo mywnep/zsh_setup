@@ -10,18 +10,13 @@ source_if_exists() {
 
 ZSH_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/zsh"
 ZSH_PLUGIN_DIR="$ZSH_DATA_DIR/plugins"
-ZSH_COMPLETION_DIR="$ZSH_DATA_DIR/completions"
 
 source_plugin() {
   source_if_exists "$ZSH_PLUGIN_DIR/$1/$2"
 }
 
 # Completion and command integrations.
-fpath=(
-  "$ZSH_COMPLETION_DIR"
-  "$ZSH_PLUGIN_DIR/zsh-completions/src"
-  $fpath
-)
+fpath=("$ZSH_PLUGIN_DIR/zsh-completions/src" $fpath)
 
 # Case-insensitive and partial-word completion matching.
 zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
@@ -45,7 +40,7 @@ source_plugin zsh-autosuggestions zsh-autosuggestions.zsh
 (( $+commands[fzf] )) && source <(fzf --zsh)
 
 # Syntax highlighting should be loaded after other interactive widgets.
-source_plugin zsh-syntax-highlighting zsh-syntax-highlighting.zsh
+source_plugin F-Sy-H F-Sy-H.plugin.zsh
 
 # History and line editing.
 HISTORY_IGNORE='(clear|history|exit|q|pwd|bg|fg|c|* --help)'
@@ -54,16 +49,31 @@ HISTSIZE=10000
 SAVEHIST=10000
 setopt share_history
 
-bindkey -v
-
 # Aliases and functions.
 # Editor & Files
-alias v='nvim'
+if (( $+commands[nvim] )); then
+  export EDITOR=nvim
+elif (( $+commands[vim] )); then
+  export EDITOR=vim
+elif (( $+commands[vim.tiny] )); then
+  export EDITOR=vim.tiny
+elif (( $+commands[nano] )); then
+  export EDITOR=nano
+fi
+
+if [[ -n "$EDITOR" ]]; then
+  export VISUAL="$EDITOR"
+  alias v="$EDITOR"
+fi
 if (( $+commands[eza] )); then
   alias l='eza -lA'
   alias ls='eza'
 else
   alias l='ls -lAF'
+fi
+
+if [[ -n "$KITTY_WINDOW_ID" ]]; then
+  alias ssh='kitten ssh'
 fi
 
 # Debian uses different executable names for bat and fd.

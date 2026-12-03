@@ -4,12 +4,9 @@ set -eu
 
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 
-install -d -m 0755 "$HOME/.local/bin"
 install -m 0644 "$repo_dir/zshrc" "$HOME/.zshrc"
 install -m 0644 "$repo_dir/zprofile" "$HOME/.zprofile"
-install -m 0755 "$repo_dir/bootstrap-zsh-plugins" \
-  "$HOME/.local/bin/bootstrap-zsh-plugins"
 
-"$HOME/.local/bin/bootstrap-zsh-plugins"
+"$repo_dir/bootstrap-zsh-plugins"
 
 printf 'Zsh configuration installed in %s\n' "$HOME"

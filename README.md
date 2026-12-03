@@ -10,15 +10,9 @@ sessions.
 ```
 
 This installs `zshrc` and `zprofile` into the current home directory, then
-installs the plugins and generates completions under
-`${XDG_DATA_HOME:-$HOME/.local/share}/zsh`.
+installs the plugins under `${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins`.
 
-Run `bootstrap-zsh-plugins` again to update plugins or regenerate completions.
-To add a generated completion, append a line such as this to the script:
-
-```sh
-generate_completion noctalia noctalia completions zsh
-```
+Run `./bootstrap-zsh-plugins` from the repository to update plugins.
 
 ## Distrobox
 
