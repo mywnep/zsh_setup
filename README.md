@@ -20,16 +20,25 @@ Run `./bootstrap-zsh-plugins` from the repository to update plugins.
 
 ## Distrobox
 
-Each container should run `bootstrap-zsh-plugins` as its normal user. Do not
-copy the host's `.local/share/zsh` directory into a relocated container home;
-that can damage ownership, executable bits and symbolic links.
-
-Install the tracked Distrobox configuration with:
+Set up Zsh on the host first. Run this command on the host to install or
+refresh the Distrobox configuration.
 
 ```sh
 ./install-distrobox
 ```
 
-It uses Arch Linux as the default image, stores relocated container homes under
-`~/.local/share/distrobox`, configures regional package mirrors, synchronizes
-the host's Zsh files and bootstraps plugins separately inside each container.
+The default image is Arch Linux. Container homes live under
+`~/.local/share/distrobox`. The pre-init and init hooks configure regional
+package mirrors.
+
+On startup, `setup-zsh.sh` copies the host's `.zshrc` and `.p10k.zsh` only
+if missing in the container. Local edits survive restarts. The container's
+`.zprofile` and history stay independent.
+
+The container links its Zsh plugins and gitstatus cache to
+`$DISTROBOX_HOST_HOME/.local/share/zsh/plugins` and
+`$DISTROBOX_HOST_HOME/.cache/gitstatus`. Update plugins on the host with
+`./bootstrap-zsh-plugins`. Changes through these links also affect the host.
+
+The hook creates each link only when the host directory exists and the
+container path is free. Existing directories, files and symlinks stay intact.
