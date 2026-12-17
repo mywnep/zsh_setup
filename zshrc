@@ -109,3 +109,6 @@ function y() {
     cd "$cwd"
   fi
 }
+pomodoro() {
+    (sleep "${1:-45}m" && pw-play ~/ticktack.wav) </dev/null >/dev/null 2>&1 &!
+}
